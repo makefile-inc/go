@@ -481,7 +481,7 @@ go/check/license: export COMMENT_PREFIX = //
 go/check/license: ## Check license header across all go files in repo with comment prefix // and default rules described in common/license/check
 	@##~ If you need you redeclare COMMENT_PREFIX to empty and use FULL_COMMENT_STR
 	@##~ and another params
-		@if [ -n "$${SKIP_FILES:-}" ]; then \
+	@if [ -n "$${SKIP_FILES:-}" ]; then \
 		export SKIP_FILES="$${SKIP_FILES},makefile-agents,.agents,agents"; \
 	else \
 		export SKIP_FILES="makefile-agents,.agents,agents"; \
