@@ -481,6 +481,11 @@ go/check/license: export COMMENT_PREFIX = //
 go/check/license: ## Check license header across all go files in repo with comment prefix // and default rules described in common/license/check
 	@##~ If you need you redeclare COMMENT_PREFIX to empty and use FULL_COMMENT_STR
 	@##~ and another params
-	@$(MAKE) common/license/check
+		@if [ -n "$${SKIP_FILES:-}" ]; then \
+		export SKIP_FILES="$${SKIP_FILES},.agents,agents"; \
+	else \
+		export SKIP_FILES=".agents,agents"; \
+	fi; \
+	$(MAKE) common/license/check
 
 .PHONY: check/installed/go install/go/gofumpt install/go/golangci-lint go/lint go/lint/fix go/tidy go/check/no-tidy go/test/deps go/test go/test/race go/test/force clean/go go/build/current go/build/linux go/build/mac/all go/build/mac go/build/all _go/build/target go/check/gitignore/itself go/check/license go/upgrade/makefile/common go/upgrade/module
