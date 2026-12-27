@@ -18,7 +18,7 @@ GO_TESTS_TMP_DIR      = $(abspath $(CURDIR)/.tmp-go-tests)
 #			echo "Find go module in $$ii"; \
 #   	done
 define FIND_GO_MODULES_CMD
-find $(CURDIR) -type f -name "go.mod" -not -path "*agents*" -printf "%h\n" | sort -u
+find $(CURDIR) -type f -name "go.mod" -not -path "*agents*" -not -path "*.agents*" -printf "%h\n" | sort -u
 endef
 
 ##@ Go. Checks and download deps
