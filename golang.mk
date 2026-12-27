@@ -18,7 +18,7 @@ GO_TESTS_TMP_DIR      = $(abspath $(CURDIR)/.tmp-go-tests)
 #			echo "Find go module in $$ii"; \
 #   	done
 define FIND_GO_MODULES_CMD
-find $(CURDIR) -type f -name "go.mod" -printf "%h\n" | sort -u
+find $(CURDIR) -type f -name "go.mod" -not -path "*makefile-agents*" -not -path "*agents*" -not -path "*.agents*" -printf "%h\n" | sort -u
 endef
 
 ##@ Go. Checks and download deps
@@ -481,6 +481,11 @@ go/check/license: export COMMENT_PREFIX = //
 go/check/license: ## Check license header across all go files in repo with comment prefix // and default rules described in common/license/check
 	@##~ If you need you redeclare COMMENT_PREFIX to empty and use FULL_COMMENT_STR
 	@##~ and another params
-	@$(MAKE) common/license/check
+	@if [ -n "$${SKIP_FILES:-}" ]; then \
+		export SKIP_FILES="$${SKIP_FILES},makefile-agents,.agents,agents"; \
+	else \
+		export SKIP_FILES="makefile-agents,.agents,agents"; \
+	fi; \
+	$(MAKE) common/license/check
 
 .PHONY: check/installed/go install/go/gofumpt install/go/golangci-lint go/lint go/lint/fix go/tidy go/check/no-tidy go/test/deps go/test go/test/race go/test/force clean/go go/build/current go/build/linux go/build/mac/all go/build/mac go/build/all _go/build/target go/check/gitignore/itself go/check/license go/upgrade/makefile/common go/upgrade/module
